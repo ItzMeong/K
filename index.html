@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Online</title>
+  <script>
+    async function submitForm(e) {
+      e.preventDefault();
+      
+      let data = {
+        nama: document.getElementById("nama").value,
+        email: document.getElementById("email").value,
+        nohp: document.getElementById("nohp").value
+      };
+
+      let response = await fetch("https://script.google.com/macros/s/AKfycbwaw4dsrsETShcQ714RmgPWM8QCbjOuC31ItMUa6PyVnD2L5Yw7RriA4_q3QqaiOysU/exec", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
+
+      let result = await response.json();
+      alert(result.message);
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+  <form onsubmit="submitForm(event)" class="bg-white p-6 rounded-lg shadow-md w-96">
+    <h2 class="text-2xl font-bold mb-4">Formulir Pendaftaran</h2>
+    
+    <label>Nama:</label>
+    <input id="nama" type="text" required class="border w-full p-2 mb-3">
+    
+    <label>Email:</label>
+    <input id="email" type="email" required class="border w-full p-2 mb-3">
+    
+    <label>No HP:</label>
+    <input id="nohp" type="text" required class="border w-full p-2 mb-3">
+
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Daftar</button>
+  </form>
+</body>
+</html>
